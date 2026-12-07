@@ -1,0 +1,24 @@
+# Python / Backend
+backend/.venv/
+backend/build/
+backend/*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/data/*.db*
+backend/data/media/*
+!backend/data/media/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Environment & Secrets
+.env
+.env.*
+!*.env.example
+
+# macOS / Editors
+.DS_Store
+*.log
+*.tsbuildinfo

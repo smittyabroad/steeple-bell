@@ -1,0 +1,3 @@
+# Prevent USB autosuspend on FiiO USB DACs (default VID 2972)
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="2972", TEST=="power/control", ATTR{power/control}="on"
+ACTION=="change", SUBSYSTEM=="usb", ATTR{idVendor}=="2972", TEST=="power/control", ATTR{power/control}="on"

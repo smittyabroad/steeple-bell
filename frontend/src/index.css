@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts (SIL Open Font License 1.1; license texts in ./assets/fonts and /licenses).
+   EB Garamond (c) 2017 The EB Garamond Project Authors; Inter (c) 2020 The Inter Project Authors.
+   Source: https://github.com/google/fonts/tree/main/ofl (TTF re-encoded to WOFF2, no other change). */
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./assets/fonts/EBGaramond-wght.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./assets/fonts/EBGaramond-Italic-wght.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/Inter-opsz-wght.woff2") format("woff2");
+}
+
+@theme {
+  --font-serif: "EB Garamond", "Garamond", "Baskerville", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  accent-color: #7c2330;
+  scrollbar-color: #b8aa96 #efe8da;
+  --target-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+html {
+  scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f6f1e7;
+  background-image: radial-gradient(circle at 18% 0%, rgb(217 199 163 / 0.22), transparent 46%),
+    radial-gradient(circle at 86% 10%, rgb(124 35 48 / 0.05), transparent 40%);
+  color: #231d19;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+@layer base {
+  :where(button, select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"]), [role="button"], nav a, a[download]) {
+    min-block-size: var(--target-size);
+  }
+  :where([role="button"], label:has(input[type="checkbox"], input[type="radio"])) {
+    min-block-size: var(--target-size);
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.responsive-table-wrap {
+  container-type: inline-size;
+}
+
+@container (width < 640px) {
+  .responsive-table-wrap table,
+  .responsive-table-wrap thead,
+  .responsive-table-wrap tbody,
+  .responsive-table-wrap tr,
+  .responsive-table-wrap th,
+  .responsive-table-wrap td {
+    display: block;
+    width: 100%;
+  }
+
+  .responsive-table-wrap thead {
+    display: none;
+  }
+
+  .responsive-table-wrap tbody {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .responsive-table-wrap tr {
+    border: 1px solid #e2d8c7;
+    border-radius: 0.9rem;
+    background: #ffffff;
+    padding: 0.75rem;
+  }
+
+  .responsive-table-wrap td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.3rem 0;
+    text-align: right;
+    border: 0;
+  }
+
+  .responsive-table-wrap td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #63584e;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .responsive-table-wrap td[data-label="Actions"] {
+    margin-top: 0.35rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #efe8da;
+    justify-content: flex-end;
+  }
+
+  .responsive-table-wrap td[data-label="Actions"]::before {
+    margin-right: auto;
+  }
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgb(35 29 25 / 0.55);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
